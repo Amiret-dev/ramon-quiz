@@ -15,22 +15,16 @@
 <style>
 /* פריסה: כותרת עם רצועת חמשת הסיבובים והניקוד, ומתחתיה במה אחת שמחליפה מסכים – פתיחה, סיבוב, סיכום סיבוב, תוצאה */
 :root{
-  --bg:#f6f7fb; --surface:#ffffff; --ink:#1a2233; --muted:#596379; --line:#dce2ec;
-  --field:#1f4f8f; --field-ink:#ffffff; --wheat:#f2b630; --wheat-ink:#2a1f03;
-  --ok:#1f7a3f; --ok-bg:#e3f3e7; --bad:#b3261e; --bad-bg:#fbe7e5; --soft:#eef2f8;
-  --glow:rgba(242,182,48,.17);
-  --scrim:rgba(10,14,24,.9); --scrim-ink:#f2f4f8;
+  /* רקע שחור תמיד, בכל מכשיר ובכל הגדרת תצוגה */
+  --bg:#000000; --surface:#14181f; --ink:#eef1f6; --muted:#a7afbd; --line:#2a313d;
+  --field:#8fb5ee; --field-ink:#0d1526; --wheat:#f4c451; --wheat-ink:#241b03;
+  --ok:#7fd49a; --ok-bg:#1b3022; --bad:#ff9b92; --bad-bg:#3a1f1d; --soft:#1f2530;
+  --glow:rgba(244,196,81,.13);
+  --scrim:rgba(0,0,0,.92); --scrim-ink:#f2f4f8;
   --display:"Secular One","Rubik","Arial Hebrew",Arial,sans-serif;
   --body:"Rubik","Arial Hebrew",Arial,sans-serif;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#11151f; --surface:#1a2030; --ink:#e7ebf3; --muted:#a2abbd; --line:#2c3446;
-  --field:#8fb5ee; --field-ink:#0d1526; --wheat:#f4c451; --wheat-ink:#241b03; --glow:rgba(244,196,81,.10);
-  --ok:#7fd49a; --ok-bg:#1d3324; --bad:#ff9b92; --bad-bg:#3a1f1d; --soft:#222a3b; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#11151f; --surface:#1a2030; --ink:#e7ebf3; --muted:#a2abbd; --line:#2c3446;
-  --field:#8fb5ee; --field-ink:#0d1526; --wheat:#f4c451; --wheat-ink:#241b03; --glow:rgba(244,196,81,.10);
-  --ok:#7fd49a; --ok-bg:#1d3324; --bad:#ff9b92; --bad-bg:#3a1f1d; --soft:#222a3b; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:radial-gradient(900px 340px at 50% -90px,var(--glow),transparent 70%) no-repeat,var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
@@ -138,7 +132,8 @@ fieldset input{accent-color:var(--field)}
 .thumb img{width:100%;height:100%}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
 .tools{display:flex;align-items:flex-end;gap:14px}
-.help-btn{padding:8px 16px;font-size:15px}
+.help-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px 10px 20px;font-size:17px;box-shadow:0 0 0 4px rgba(244,196,81,.22)}
+.help-btn .q-ic{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--wheat-ink);color:var(--wheat);font-size:15px;line-height:1}
 .help{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
 .help-bar{position:sticky;top:0;z-index:1;background:var(--surface);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;
   padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:10px;
@@ -203,7 +198,7 @@ footer a{color:var(--field)}
       </div>
       <div class="tools">
         <div class="total" id="total" hidden><span>ניקוד מצטבר</span><b id="total-n">0</b></div>
-        <button class="btn ghost help-btn" id="help-open" type="button">עזרה</button>
+        <button class="btn help-btn" id="help-open" type="button"><span class="q-ic" aria-hidden="true">?</span>עזרה</button>
       </div>
     </div>
     <ol class="rounds" id="rounds" aria-label="סיבובי החידון"></ol>
